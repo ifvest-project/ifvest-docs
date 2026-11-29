@@ -228,7 +228,7 @@ No código, a aplicação se identifica como versão **0.1.0**, numeração pró
 - Python 3.12 com FastAPI no backend
 - PostgreSQL 16, com SQLAlchemy e Alembic
 - Firebase Authentication, com login pela conta Google
-- Docker Compose, num servidor próprio (VPS)
+- Docker Compose, num servidor próprio (VPS), com um ambiente de homologação, atualizado a cada mudança na `main` antes da produção, configurado no código desde 25/11/2026 (ver [Arquitetura — Implantação](arquitetura.md#implantacao))
 
 **Funcionalidades entregues:**
 
@@ -297,6 +297,7 @@ O módulo de **Revisão de Conteúdo** está em construção e segue desligado: 
 |---|---|---|
 | Stack e versão declarada no código | `ifvest-backend/pyproject.toml`, `ifvest-frontend/package.json` e configuração de produção do `ifvest-monorepo` | out/2026 |
 | Funcionalidades | Código do backend e do frontend do `ifvest-monorepo`, até o commit `e4d7eef`, de 18/11/2026 | nov/2026 |
+| Ambiente de homologação | Workflow `.github/workflows/cd-deploy-homolog-e-producao.yml` e `deploy/docker-compose.homolog.yml` do `ifvest-monorepo` (commit `d1b08df`, de 25/11/2026) | nov/2026 |
 | Migrations e adoção do Alembic | `ifvest-backend/alembic/versions/` e `deploy/README.md` | nov/2026 |
 | Comparação com a versão anterior | Versão 2 desta documentação, preservada na etiqueta `legado-v2` | out/2026 |
 | Responsáveis e tipo | Lista dos projetos vinculados ao IFVest em 2026 e atas das reuniões dos grupos de trabalho | 2026 |

@@ -77,4 +77,4 @@ Ambas as normas permitem **adaptação ao contexto do projeto** (*tailoring*), d
 | Ilustrações | Capturas de tela nas tarefas | ✅ Aplicado: telas do V3, capturadas em novembro de 2026 |
 | Acessibilidade da documentação | [Convenções comuns aos guias](../index.md#convencoes-de-acessibilidade-destes-guias) | ✅ Aplicado: capturas com texto alternativo e marcadores sempre com a palavra |
 | Tarefas de conta e perfil | [Seção Conta](../conta/acesso.md), comum a todos | ✅ Aplicado |
-| Validação com usuários | Prevista conforme a **ISO/IEC/IEEE 26513** (testes e revisão de documentação) | ⬜ Pendente — possível agora que a interface foi entregue |
+| Validação com usuários | Prevista conforme a **ISO/IEC/IEEE 26513** (testes e revisão de documentação) | ⬜ Pendente — adiada para 2027, para ser feita junto com a validação da plataforma com os estudantes |

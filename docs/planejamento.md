@@ -59,7 +59,7 @@ flowchart TD
     end
 
     subgraph F2["📙 FASE 2 — Conteúdo"]
-        C["🟡 Especificação de Requisitos"]
+        C["✅ Especificação de Requisitos"]
         D["✅ Subprojetos e Projetos Paralelos"]
     end
 
@@ -115,7 +115,7 @@ flowchart TD
 
 | Item | Descrição | Status |
 |------|-----------|--------|
-| Especificação de Requisitos | Consolidação do que o sistema deve fazer (requisitos funcionais) e como deve se comportar (desempenho, acessibilidade, segurança). Organizada em dois níveis: requisitos da plataforma, a partir da especificação anterior atualizada para o IFVest V3, e requisitos por módulo, a partir do levantamento preenchido pelas equipes dos subprojetos, atualizados conforme o preenchimento avança. | 🟡 Em andamento |
+| Especificação de Requisitos | Consolidação do que o sistema deve fazer (requisitos funcionais) e como deve se comportar (desempenho, acessibilidade, segurança). Organizada em dois níveis: requisitos da plataforma, a partir da especificação anterior atualizada para o IFVest V3, e requisitos por módulo, a partir do levantamento preenchido pelas equipes dos subprojetos. Os requisitos do IFVest Reader, aplicativo à parte, estão registrados com a situação a verificar. | ✅ Concluído |
 | Subprojetos e Projetos Paralelos | Frentes de trabalho do projeto e produtos que se integram ao ecossistema, como o leitor de PDFs educacionais e o extrator de questões por IA. | ✅ Concluído |
 
 ---
@@ -148,7 +148,7 @@ flowchart TD
 | Item | Descrição | Status |
 |------|-----------|--------|
 | Conta e Perfil | Tarefas comuns a todos: entrar com a conta Google, sair, consultar o perfil e alterar o apelido. Seção única, referenciada pelos demais guias. | ✅ Concluído |
-| Guias por módulo | Passo a passo das ações de cada módulo, organizadas por objetivo do usuário e com indicação da permissão exigida, quando houver. IFQuiz, Simulados, Redação, Flashcards, Banco de Questões e Painel Administrativo documentados para o IFVest V3, com capturas de tela; falta a validação com usuários. | 🟡 Em andamento |
+| Guias por módulo | Passo a passo das ações de cada módulo, organizadas por objetivo do usuário e com indicação da permissão exigida, quando houver. IFQuiz, Simulados, Redação, Flashcards, Banco de Questões e Painel Administrativo documentados para o IFVest V3, com capturas de tela; falta a validação com usuários, adiada para 2027, para ser feita junto com a validação da plataforma com os estudantes. | 🟡 Em andamento |
 | Glossário | Termos da plataforma e explicação de como os conteúdos e as permissões estão organizados. | ✅ Concluído |
 
 !!! note "A estrutura dos guias acompanha o modelo de permissões"

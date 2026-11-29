@@ -95,4 +95,4 @@ Este guia integra, junto com o [Guia do Aluno](../aluno/index.md), o [Guia do Ad
 | Ilustrações | Capturas de tela nas tarefas | ✅ Aplicado: telas do V3, capturadas em novembro de 2026 |
 | Acessibilidade | [Seção comum aos guias](../index.md#acessibilidade-da-plataforma) | 🟡 Convenções aplicadas, com texto alternativo nas capturas; a interface do V3 ainda não foi avaliada |
 | Atribuição de permissões | Campo **Acesso** em cada tarefa + tabela de permissões | ✅ Aplicado |
-| Validação com usuários | Prevista conforme a **ISO/IEC/IEEE 26513** | ⬜ Pendente — possível agora que a interface foi entregue |
+| Validação com usuários | Prevista conforme a **ISO/IEC/IEEE 26513** | ⬜ Pendente — adiada para 2027, para ser feita junto com a validação da plataforma com os estudantes |

@@ -19,6 +19,7 @@ Ao lado de cada requisito, a página indica a situação na versão em produçã
 | ✅ Atendido | A plataforma faz o que o requisito pede |
 | 🟡 Em parte | A plataforma atende parte do requisito ou o atende de forma diferente; a observação explica |
 | ⬜ Não atendido | Ainda não implementado |
+| ❔ A verificar | A situação ainda não foi conferida no código; usado no IFVest Reader, que tem repositório próprio |
 
 - **Critérios de aceitação** — nos requisitos por módulo, reproduzidos do levantamento em blocos que se abrem com um clique. Eles orientam os testes e ainda não foram verificados um a um.
 
@@ -92,8 +93,8 @@ Quinze requisitos vêm da especificação anterior, que os organizava por perfil
 
 Os requisitos por módulo vêm do **Levantamento de Funcionalidades e Regras de Negócio**, documento compartilhado em que cada equipe descreve as funcionalidades sob sua responsabilidade: objetivo, regras de negócio, fluxos, critérios de aceitação e riscos.
 
-!!! info "Levantamento em andamento"
-    O levantamento está sendo preenchido ao longo do tempo, e esta seção acompanha o seu avanço. Versão usada nesta página: **20/10/2026**.
+!!! info "Versão do levantamento"
+    Versão usada nesta página: **25/11/2026**, a última revista. Em relação à de 20/10/2026, só mudou a seção do IFVest Reader, que foi preenchida. Os módulos marcados como aguardando preenchimento continuavam sem preenchimento nessa versão.
 
 | Módulo | Responsável no levantamento | Situação do levantamento | Detalha |
 |---|---|---|---|
@@ -104,7 +105,7 @@ Os requisitos por módulo vêm do **Levantamento de Funcionalidades e Regras de 
 | Simulados | — | ⬜ Aguardando preenchimento | [RFG17](#rfg17) |
 | Flashcards | — | ⬜ Aguardando preenchimento | [RFG14](#rfg14) e [RFG15](#rfg15) |
 | Revisão de Conteúdo | — | ⬜ Aguardando preenchimento | [RFG11](#rfg11) a [RFG13](#rfg13) |
-| [IFVest Reader](../subprojetos/ifvest-reader.md) | João Paulo | ⬜ Aguardando preenchimento | — *(aplicativo à parte)* |
+| [IFVest Reader](#ifvest-reader) | João Paulo Andrade Raimundo | ✅ Preenchido — nove regras de negócio | — *(aplicativo à parte)* |
 
 O banco de questões e a administração — permissões, moderação de denúncias e controle dos módulos — ainda não têm seção no levantamento. Por enquanto, estão cobertos apenas pelos requisitos da plataforma: de [RFG04](#rfg04) a [RFG10](#rfg10) e o [RFG23](#rfg23).
 
@@ -216,6 +217,46 @@ O subprojeto tem backend próprio, em Python com Flask, e **ainda não está int
     - Entradas inválidas, imagens ilegíveis e falhas de processamento geram mensagens claras.
     - O processamento é testado com diferentes tipos de escrita e condições de imagem.
 
+### IFVest Reader
+
+Requisitos especificados por **João Paulo Andrade Raimundo**, autor do [IFVest Reader](../subprojetos/ifvest-reader.md), aplicativo leitor de PDF voltado ao estudo. O objetivo registrado no levantamento é facilitar a leitura de documentos acadêmicos, por estudantes e professores.
+
+O Reader **não é um módulo da plataforma**: é um aplicativo à parte, com código num repositório próprio, mantido pelo autor, fora do `ifvest-monorepo`. Por isso, a situação dos requisitos abaixo ainda não foi conferida no código e aparece como **❔ A verificar**.
+
+⬜ *Conferir a situação de cada regra no código do Reader: pedir ao autor o acesso ao repositório e o commit da versão a documentar.*
+
+| ID | Requisito | Situação |
+|---|---|---|
+| RN01 | **Cadastro e categorização de documentos.** Todo documento importado deve ter um nome de exibição e estar associado a uma categoria. Se o usuário não preencher um nome, o sistema assume o nome original do arquivo; se não escolher uma categoria, o sistema impede a importação e pede que ele escolha uma. Categorias personalizadas podem ser criadas a qualquer momento. | ❔ A verificar |
+| RN02 | **Ordenação e agrupamento na tela principal.** A tela principal deve permitir alternar a biblioteca entre o agrupamento por categoria e uma lista contínua, ordenada por data, das mais recentes para as mais antigas, ou em ordem alfabética (A–Z). | ❔ A verificar |
+| RN03 | **Tema global.** A escolha entre o tema claro e o escuro deve valer imediatamente para toda a interface do aplicativo e continuar salva entre as sessões. | ❔ A verificar |
+| RN04 | **Fidelidade visual na exibição padrão.** No modo de visualização padrão, o PDF deve ser exibido em tela cheia, preservando por inteiro a diagramação, as fontes, as imagens e as quebras de página originais. | ❔ A verificar |
+| RN05 | **Anotações.** Destaques (marca-texto), sublinhados e comentários devem ser guardados no próprio dispositivo, vinculados à página e à posição exatas no documento, e continuar disponíveis quando o arquivo for reaberto. | ❔ A verificar |
+| RN06 | **Sumário automático.** O sistema deve analisar o texto e a estrutura do documento em busca de padrões que indiquem títulos e tópicos — tamanho da fonte, negrito, numeração de seções e quebras de bloco — e montar com eles um sumário navegável. | ❔ A verificar |
+| RN07 | **Formas de navegação.** O sistema deve permitir ir direto a um ponto do documento a partir de quatro origens — número da página, lista de anotações, ocorrências de uma busca e itens do sumário automático —, atualizando a posição de leitura. | ❔ A verificar |
+| RN08 | **Modo Leitura.** Ao ativar o Modo Leitura, o sistema deve extrair só o texto do documento e exibi-lo em layout fluido, permitindo mudar o tema de leitura, o tamanho da fonte e o espaçamento entre letras, sem alterar o PDF original. | ❔ A verificar |
+| RN09 | **Leitura por voz.** A leitura em voz alta deve sintetizar o texto extraído do documento, permitindo mudar a velocidade durante a reprodução e reposicionar o ponto de leitura clicando ou arrastando na barra de progresso do áudio. | ❔ A verificar |
+
+!!! note "Divergência sobre a plataforma do aplicativo"
+    O levantamento indica como dependência o **sistema Android**; a [página do subprojeto](../subprojetos/ifvest-reader.md) descreve o Reader como **aplicativo multiplataforma**, a partir da estrutura do código-fonte. Esta página adota a descrição do subprojeto, verificada no código, até a confirmação com o autor.
+
+??? note "Fluxos — IFVest Reader"
+    **Principal:** o usuário abre o aplicativo e vê os documentos cadastrados na tela principal; abre a página de adicionar documentos e escolhe um PDF no armazenamento do dispositivo; na tela de configuração, informa um nome, escolhe ou cria uma categoria e confirma; o sistema salva o documento e o abre na visualização original.
+
+    **Alternativos:** pelo menu de navegação, ir a um tópico pelo sumário automático ou a uma página pelo número; selecionar um trecho e inserir uma anotação; passar para o Modo Leitura e ajustar fonte, espaçamento e tema; iniciar a leitura por voz e ajustar a velocidade; mudar o critério de exibição da tela principal; alternar entre os temas claro e escuro; buscar uma palavra no documento e navegar entre as ocorrências; abrir a lista de anotações e ir direto ao trecho de uma delas.
+
+??? note "Critérios de aceitação — IFVest Reader"
+    - **CA01 – Adição de documentos com nome e categoria.** Dado que o usuário está na tela de inserção, quando selecionar um PDF, preencher um nome e associá-lo a uma categoria, existente ou recém-criada, então o documento deve ser salvo e aparecer na tela principal com o nome e a categoria definidos.
+    - **CA02 – Agrupamento e ordenação na tela principal.** Dado que há vários documentos em categorias e datas diferentes, quando o usuário alternar a visualização entre "Categorias", "Mais Recentes" e "Ordem Alfabética", então a lista deve ser reorganizada imediatamente pelo critério escolhido.
+    - **CA03 – Tema claro e escuro.** Dado que o usuário está em qualquer tela, quando alternar entre os temas claro e escuro, então toda a interface deve mudar de cores imediatamente e manter a preferência quando o aplicativo for reiniciado.
+    - **CA04 – Exibição do PDF com o layout original.** Dado que o usuário escolheu um documento na tela principal, quando ele abrir no modo de visualização padrão, então o PDF deve ocupar a tela cheia, preservando exatamente fontes, cores, imagens, margens e paginação.
+    - **CA05 – Busca por palavras.** Dado que há um documento aberto, quando o usuário buscar uma palavra ou expressão, então o sistema deve destacar todas as ocorrências no texto e mostrar o total de resultados.
+    - **CA06 – Anotações.** Dado que o usuário selecionou um trecho, quando escolher marcação, sublinhado ou comentário e confirmar, então a anotação deve aparecer sobre o trecho e continuar salva ao fechar e reabrir o documento.
+    - **CA07 – Sumário automático.** Dado que o documento tem divisões de tópicos ou seções, estruturais ou tipográficas, quando o usuário abrir o painel de sumário, então o sistema deve mostrar uma lista hierárquica dos tópicos identificados.
+    - **CA08 – Formas de navegação.** Dado que o documento tem várias páginas, anotações, resultados de busca e sumário, quando o usuário informar uma página, clicar num item do sumário, passar de uma ocorrência da busca a outra ou escolher uma anotação, então o visualizador deve ir imediatamente para a página e a posição de destino.
+    - **CA09 – Modo Leitura.** Dado que há um documento com texto extraível aberto, quando o usuário ativar o Modo Leitura e mudar o tema, o tamanho da fonte ou o espaçamento entre letras, então o texto deve ser exibido de forma fluida, com as configurações aplicadas na hora e sem alterar o PDF original.
+    - **CA10 – Leitura por voz.** Dado que a leitura por voz foi acionada, quando o usuário clicar num ponto da barra de áudio ou escolher outra velocidade, então a narração deve saltar para o ponto escolhido e ajustar o ritmo da fala.
+
 ---
 
 ## Correspondência com a especificação anterior
@@ -250,6 +291,6 @@ Os requisitos de [RFG04](#rfg04) a [RFG07](#rfg07), o [RFG10](#rfg10), o [RFG17]
 |---|---|---|
 | Requisitos da plataforma vindos da especificação anterior | Versão anterior desta página, preservada na etiqueta `legado-v2` | ago/2026 |
 | Requisitos da plataforma acrescentados no V3 | Visão de negócio do `ifvest-backend/README.md` e regras do projeto em `docs/guia/06-regras-do-projeto.md`, no `ifvest-monorepo` | out/2026 |
-| Requisitos por módulo, regras e critérios de aceitação | Levantamento de Funcionalidades e Regras de Negócio, preenchido pelas equipes de cada módulo | 20/10/2026 |
+| Requisitos por módulo, regras e critérios de aceitação | Levantamento de Funcionalidades e Regras de Negócio, preenchido pelas equipes de cada módulo | 20/10/2026; seção do IFVest Reader na versão de 25/11/2026 |
 | Situação no V3 | Código do backend e do frontend do `ifvest-monorepo` (commit `e4d7eef`, de 18/11/2026), conforme a [Descrição das Funcionalidades](../funcionalidades.md) | nov/2026 |
 | Decisão sobre o filtro de dificuldade | `docs/decisoes/0001-ocultar-seletor-de-dificuldade-do-quiz.md`, no `ifvest-monorepo` | set/2026 |

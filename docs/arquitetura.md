@@ -372,14 +372,18 @@ Os testes **de ponta a ponta**, com Playwright, percorrem as jornadas da platafo
 
 ### Integração contínua
 
-Os workflows ficam em `.github/workflows/`, na raiz do monorepo, e rodam a cada pull request e a cada push na `main` que altere o backend ou o frontend:
+Os workflows ficam em `.github/workflows/`, na raiz do monorepo. Desde 25/11/2026, a integração contínua está reunida num único workflow, **CI — Qualidade, Testes e E2E**, que roda a cada pull request e a cada push na `main` que altere o backend ou o frontend. A primeira etapa identifica qual das duas aplicações mudou, e só as verificações dela são executadas:
 
-| Workflow | Verifica |
-|---|---|
-| CI — Backend | Lint, formatação, testes com cobertura, migrations e compatibilidade com PostgreSQL, e o build da imagem |
-| CI — Frontend | Lint, testes com cobertura, build da aplicação e da imagem |
-| E2E — Playwright | Jornadas de ponta a ponta sobre PostgreSQL |
-| Mutation Testing | Testes de mutação; por serem lentos, rodam toda segunda-feira e sob demanda, fora dos pull requests |
+| Etapa | Roda quando muda | Verifica |
+|---|---|---|
+| Qualidade do backend | Backend | Auditoria de segurança das dependências, lint, formatação, testes com cobertura e build |
+| Backend no PostgreSQL | Backend | Migrations, aplicadas e desfeitas, e compatibilidade com PostgreSQL |
+| Imagem do backend | Backend | Build da imagem Docker, depois da etapa de qualidade |
+| Qualidade do frontend | Frontend | Auditoria de segurança das dependências, lint, testes com cobertura e build da aplicação |
+| Imagem do frontend | Frontend | Build da imagem Docker, depois da etapa de qualidade |
+| E2E — Playwright | Backend ou frontend | Jornadas de ponta a ponta sobre PostgreSQL |
+
+Os **testes de mutação** ficam num workflow à parte, **Mutation Testing**: por serem lentos, rodam toda segunda-feira e sob demanda, fora dos pull requests.
 
 ### Validação antes do push
 
@@ -393,7 +397,14 @@ O hook é ativado automaticamente quando se roda `npm install` no frontend. Quem
 
 ## Implantação
 
-A implantação é feita por um **workflow do GitHub Actions**, disparado manualmente por decisão da equipe, que permite atualizar a plataforma inteira ou apenas o frontend ou o backend.
+A implantação é feita por um **workflow do GitHub Actions**, **CD — Deploy Homologação e Produção**, que trabalha com dois ambientes:
+
+| Ambiente | Quando é atualizado | Para que serve |
+|---|---|---|
+| **Homologação** | Automaticamente, a cada push na `main`, ou sob demanda | Ver a versão nova funcionando antes de levá-la ao público. Roda em paralelo com a produção, com banco de dados e arquivos próprios, isolados dos de produção |
+| **Produção** | Apenas sob demanda, por decisão da equipe | A plataforma usada pelo público, em `ifvest.com.br` |
+
+Nos dois casos, é possível atualizar a plataforma inteira ou apenas o frontend ou o backend. A implantação em produção **só começa se todas as verificações da integração contínua passaram no mesmo commit**; se alguma estiver pendente ou tiver falhado, ela é bloqueada antes de qualquer alteração no servidor.
 
 ```mermaid
 flowchart LR
@@ -406,7 +417,11 @@ flowchart LR
 
 A ordem é deliberada: **as migrations são aplicadas antes da nova versão subir**. Se uma migration falhar, a implantação é interrompida e a versão anterior continua no ar — a plataforma nunca fica rodando código novo contra um banco desatualizado.
 
-Ao final, o workflow confere se a página inicial, a verificação de disponibilidade e a consulta de feature flags respondem com sucesso, e marca a implantação como falha caso contrário.
+Ao final, o workflow confere se a plataforma responde: na homologação, a API e o frontend; na produção, a página inicial, a verificação de disponibilidade e a consulta de feature flags, marcando a implantação como falha caso alguma não responda com sucesso.
+
+A **verificação de disponibilidade** (`/health`) informa, além da situação e da versão da aplicação, o **commit** que está no ar. Assim, é possível confirmar em cada ambiente qual versão do código está rodando.
+
+⬜ *Confirmar com a equipe de infraestrutura (Eixo 4) se a homologação já está no ar: o código de `d1b08df` a configura, mas esta documentação não verificou o ambiente em funcionamento.*
 
 ---
 
@@ -428,7 +443,7 @@ Ao final, o workflow confere se a página inicial, a verificação de disponibil
 | Conteúdo | Fonte | Data |
 |---|---|---|
 | Stack, organização e dependências | Código-fonte do `ifvest-monorepo` (`requirements.txt`, `package.json`, estrutura de `src/`) | set/2026, revisto em out/2026 |
-| Topologia, roteamento, segurança e backup | Configuração de produção (`deploy/docker-compose.prod.yml`, `deploy/Caddyfile`, `deploy/README.md`) | set/2026 |
+| Topologia, roteamento, segurança e backup | Configuração de produção (`deploy/docker-compose.prod.yml`, `deploy/Caddyfile`, `deploy/README.md`) | set/2026, revisto em nov/2026 |
 | Autenticação e permissões | `src/core/security.py`, `firebase.py`, `permissions.py` e `permission_catalog.py`; `ifvest-frontend/src/core/auth/` | set/2026, revisto em nov/2026 |
 | Registro de acessos e aceite dos termos | Migration `e4f5a6b7c8d9`; `src/api/v1/auth.py`, `src/services/access_log_service.py` e `user_lgpd_service.py` (commit `e4d7eef`, de 18/11/2026); Política de Privacidade da plataforma (`/privacidade`) | nov/2026 |
 | Feature flags | `src/services/feature_flags_service.py`, `src/core/feature_guard.py`, `src/config.py` e `ifvest-frontend/src/core/features/` | set/2026, revisto em out/2026 |
@@ -437,8 +452,8 @@ Ao final, o workflow confere se a página inicial, a verificação de disponibil
 | Carga do banco de questões | `docs/atualizar-questoes-na-vps.md` e `docs/importar-questoes-pelo-painel.md` | out/2026 |
 | Auditoria das questões | Migration `d3e4f5a6b7c8`; `src/services/question_audit_service.py`, `question_bank_service.py`, `quiz_filters.py` e `src/api/v1/question_bank.py` e `admin.py`; página `/auditoria` do frontend (commit `b0a5e5f`, de 17/11/2026) | nov/2026 |
 | API | Especificação OpenAPI gerada a partir do código-fonte | nov/2026 |
-| Qualidade e integração contínua | `.github/workflows/`, `.githooks/pre-push` e `docs/quality-gates-2026-09-27.md` | set/2026, revisto em out/2026 |
-| Implantação | Workflow `.github/workflows/cd.yml` | set/2026 |
+| Qualidade e integração contínua | `.github/workflows/ci-qualidade-e-testes.yml` e `mutation.yml` (commit `d1b08df`, de 25/11/2026), `.githooks/pre-push` e `docs/quality-gates-2026-09-27.md` | set/2026, revisto em nov/2026 |
+| Implantação e homologação | Workflow `.github/workflows/cd-deploy-homolog-e-producao.yml`, `deploy/docker-compose.homolog.yml` e `ifvest-backend/src/main.py` (commit `d1b08df`, de 25/11/2026) | set/2026, revisto em nov/2026 |
 
 !!! note "Divergência na documentação de implantação"
     A documentação de implantação do repositório registra, entre seus pontos em aberto, a ausência de migrations — mas o próprio repositório já contém as migrations do Alembic, e a seção anterior do mesmo documento descreve seu funcionamento. Menciona ainda um script de implantação que não está no repositório, substituído pelo workflow do GitHub Actions. Esta página adota o estado verificado no código.
