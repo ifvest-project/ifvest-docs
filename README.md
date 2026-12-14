@@ -14,25 +14,21 @@ A documentação responde, para quem chega de fora:
 
 - **O que é** o sistema e qual problema ele resolve
 - **Como está construído** — arquitetura e diagramas C4
-- **O que ele deve fazer** — requisitos funcionais e não-funcionais
+- **O que ele deve fazer** — requisitos funcionais e não funcionais
 - **O que ele faz** — descrição das funcionalidades por módulo
 - **Como se usa** — guias de uso por tarefa
 - **O que mudou** — registro de versões
 - **O que está sendo construído** — frentes de trabalho e projetos paralelos
 
-O plano de produção, as normas adotadas e os critérios aplicados estão em [Planejamento da Documentação](https://IthaloCavalcante.github.io/ifvest-docs/planejamento/).
+O plano de produção, as normas adotadas e os critérios aplicados estão em [Planejamento da Documentação](https://ifvest-project.github.io/ifvest-docs/planejamento/).
 
 ---
 
-## Estado atual: transição para o IFVest V3
+## Versão documentada
 
-O IFVest está sendo substituído por uma **plataforma nova**, desenvolvida do zero e referida internamente como **IFVest V3**, com stack, modelo de dados e organização de perfis diferentes da versão anterior.
+A documentação descreve o **IFVest V3**, a plataforma em produção desde 18/09/2026, desenvolvida do zero no lugar da versão anterior. Cada página indica, em **Fontes desta página**, o commit do código da plataforma em que foi conferida, e o [Planejamento](https://ifvest-project.github.io/ifvest-docs/planejamento/) mostra o estado de cada item.
 
-A documentação está sendo **redirecionada para descrever a plataforma nova**. Enquanto essa transição ocorre:
-
-- O conteúdo da versão anterior permanece recuperável pela etiqueta **`legado-v2`** no histórico deste repositório.
-- Páginas ainda não revisadas podem descrever a versão anterior — o [Planejamento](https://IthaloCavalcante.github.io/ifvest-docs/planejamento/) indica o estado de cada item.
-- A trajetória entre as versões fica registrada no Registro de Versões.
+A documentação da versão anterior continua recuperável pela etiqueta **`legado-v2`** no histórico deste repositório, e a trajetória entre as versões está no Registro de Versões.
 
 ```bash
 # Consultar a documentação da versão anterior
@@ -136,6 +132,7 @@ A documentação segue normas internacionais de documentação de software, adap
 | **ISO/IEC/IEEE 15289:2019** | Norma principal — define o conteúdo dos itens de documentação |
 | **ISO/IEC/IEEE 12207:2017** | Estabelece a documentação como parte do ciclo de vida do software |
 | **ISO/IEC/IEEE 26514:2022** | Orienta a estrutura e o conteúdo da documentação de usuário |
+| **ISO/IEC/IEEE 26513:2017** | Orienta a validação da documentação de usuário com usuários |
 
 Um critério atravessa toda a documentação: **nada é registrado sem fonte confirmada**. Cada informação tem origem rastreável no código-fonte, em documentos de projeto, no material de design ou em registros de reunião — e, quando algo não pode ser confirmado, registra-se uma pendência explícita em vez de uma suposição.
 

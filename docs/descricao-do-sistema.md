@@ -192,7 +192,7 @@ Além da plataforma, o projeto mantém iniciativas que se integram a ela:
 | **Leitor de PDFs educacionais** | Aplicativo independente, que consumirá materiais exportados da plataforma em PDF. ⬜ *Integração ainda não implementada.* |
 | **Extrator de questões por IA** | Sistema que lê provas anteriores em PDF e extrai as questões estruturadas para alimentar o banco. ⬜ *Não há integração direta: a importação pelo painel recebe as provas no formato em que saem da extração, mas os arquivos são enviados pela equipe, e o repositório da plataforma não documenta o extrator.* |
 
-O detalhamento está em [Subprojetos Ativos](subprojetos/index.md).
+O detalhamento está em [Subprojetos](subprojetos/index.md).
 
 ---
 

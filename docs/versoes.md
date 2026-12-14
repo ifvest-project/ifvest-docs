@@ -213,7 +213,7 @@ Correções de acessibilidade na interface da versão 2, guiadas pelas diretrize
 ## v3.0 — IFVest V3: nova plataforma (2026)
 
 **Período:** 2026  
-**Responsáveis:** equipes do projeto de 2026, organizadas nos eixos de [Subprojetos Ativos](subprojetos/index.md)  
+**Responsáveis:** equipes do projeto de 2026, organizadas nos eixos de [Subprojetos](subprojetos/index.md)  
 **Tipo:** Extensão + Programa Meninas nas Ciências
 
 Reconstrução completa da plataforma, desenvolvida do zero e referida internamente como **IFVest V3**. Substituiu a versão anterior no mesmo endereço, com nova stack, novo modelo de dados e autorização por permissões granulares no lugar dos perfis fixos de aluno e professor.
@@ -287,7 +287,7 @@ O detalhamento está na [Descrição das Funcionalidades](funcionalidades.md).
 
 ## Próximos passos
 
-O módulo de **Revisão de Conteúdo** está em construção e segue desligado: já estão no frontend as telas do estudante e as que o administrador usa para cuidar dos materiais, mas elas ainda não têm backend, e as da administração não aparecem no menu. Os **Flashcards** entraram em novembro de 2026, com os cartões mantidos no próprio frontend, ainda sem rotas na API. As frentes de trabalho em andamento estão em [Subprojetos Ativos](subprojetos/index.md).
+O módulo de **Revisão de Conteúdo** está em construção e segue desligado: já estão no frontend as telas do estudante e as que o administrador usa para cuidar dos materiais, mas elas ainda não têm backend, e as da administração não aparecem no menu. Os **Flashcards** entraram em novembro de 2026, com os cartões mantidos no próprio frontend, ainda sem rotas na API. As frentes de trabalho em andamento estão em [Subprojetos](subprojetos/index.md).
 
 ---
 

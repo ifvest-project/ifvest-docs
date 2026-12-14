@@ -70,7 +70,7 @@ Como frontend e API compartilham o mesmo domínio, o Caddy decide o destino de c
 | `/health` | API — verificação de disponibilidade |
 | qualquer outro | Frontend — a aplicação React assume o roteamento |
 
-Estando tudo na mesma origem, **o navegador não precisa de CORS**: o frontend chama a API por caminhos relativos. A lista de origens permitidas continua configurada no backend como camada adicional de proteção: em produção, o próprio domínio, além dos endereços locais (`localhost`), que o código libera sempre, para o desenvolvimento.
+Estando tudo na mesma origem, **o navegador não precisa de CORS**: o frontend chama a API por caminhos relativos.
 
 O domínio de produção é **`ifvest.com.br`**, com certificado Let's Encrypt emitido e renovado automaticamente pelo Caddy. O endereço `www` redireciona permanentemente para o domínio principal.
 
@@ -190,7 +190,7 @@ Antes de usar as telas internas, o usuário precisa aceitar os Termos de Uso e a
 O frontend não bloqueia telas por falta de sessão: quem abre uma tela sem ter entrado não recebe os dados, porque a API recusa as chamadas às rotas protegidas.
 
 !!! note "Divergência: métodos de login"
-    O README do backend descreve login por e-mail e senha além do Google. O código implementa apenas o Google: não há tela de cadastro nem de entrada por e-mail e senha. O backend aceita qualquer token do Firebase que contenha um e-mail, então os dois métodos continuariam compatíveis do lado da API. Esta página adota o estado verificado no código.
+    O README do backend descreve login por e-mail e senha além do Google. O código implementa apenas o Google: não há tela de cadastro nem de entrada por e-mail e senha. Esta página adota o estado verificado no código.
 
 ### Permissões
 
@@ -221,10 +221,6 @@ Até o commit `e4d7eef`, de 18/11/2026, as contas do domínio `@ifsp.edu.br` rec
 As permissões iniciais valem **só na criação da conta**: as concessões e revogações feitas depois por um administrador permanecem nos acessos seguintes. A permissão de administrador do administrador inicial não pode ser revogada, e toda concessão e revogação fica no registro de auditoria.
 
 Quando falta uma permissão, a API recusa a chamada informando **qual permissão está faltando** e orientando a procurar um administrador.
-
-### Ambiente de desenvolvimento
-
-Para desenvolver sem depender do Firebase, o backend aceita **tokens simulados** que representam perfis de teste — estudante, professor, corretor e administrador. O mecanismo só funciona com a opção ligada e fora do ambiente de produção: a configuração de implantação define o ambiente como produção, e nele o código ignora os tokens simulados mesmo que a opção seja ativada por engano.
 
 ---
 
@@ -427,14 +423,7 @@ A **verificação de disponibilidade** (`/health`) informa, além da situação 
 
 ## Operação e segurança
 
-| Aspecto | Configuração |
-|---|---|
-| **Backup** | Cópia completa do banco diariamente às 3h, com retenção de 14 dias e procedimento de restauração documentado |
-| **Firewall** | Apenas as portas 22 (SSH), 80 e 443 aceitam conexões |
-| **Acesso ao servidor** | Somente por chave SSH, com bloqueio automático por uma hora após cinco tentativas falhas em dez minutos |
-| **Cabeçalhos HTTP** | HSTS, bloqueio de incorporação em outros sites, proteção contra interpretação indevida de conteúdo, política de referência restrita e ocultação da identificação do servidor |
-| **Credenciais** | Arquivos de configuração e credenciais do Firebase existem apenas no servidor e nunca são sincronizados pela implantação |
-| **Logs** | Rotação automática dos logs dos containers e do acesso ao Caddy |
+Backup, acesso ao servidor e as demais proteções da operação ficam documentados no repositório da plataforma, para quem mantém o servidor. Por ser pública, esta documentação não publica detalhes de segurança (ver [Planejamento — Itens da norma não adotados](planejamento.md#itens-da-norma-nao-adotados)).
 
 ---
 
@@ -443,7 +432,7 @@ A **verificação de disponibilidade** (`/health`) informa, além da situação 
 | Conteúdo | Fonte | Data |
 |---|---|---|
 | Stack, organização e dependências | Código-fonte do `ifvest-monorepo` (`requirements.txt`, `package.json`, estrutura de `src/`) | set/2026, revisto em out/2026 |
-| Topologia, roteamento, segurança e backup | Configuração de produção (`deploy/docker-compose.prod.yml`, `deploy/Caddyfile`, `deploy/README.md`) | set/2026, revisto em nov/2026 |
+| Topologia e roteamento | Configuração de produção (`deploy/docker-compose.prod.yml`, `deploy/Caddyfile`, `deploy/README.md`) | set/2026, revisto em nov/2026 |
 | Autenticação e permissões | `src/core/security.py`, `firebase.py`, `permissions.py` e `permission_catalog.py`; `ifvest-frontend/src/core/auth/` | set/2026, revisto em nov/2026 |
 | Registro de acessos e aceite dos termos | Migration `e4f5a6b7c8d9`; `src/api/v1/auth.py`, `src/services/access_log_service.py` e `user_lgpd_service.py` (commit `e4d7eef`, de 18/11/2026); Política de Privacidade da plataforma (`/privacidade`) | nov/2026 |
 | Feature flags | `src/services/feature_flags_service.py`, `src/core/feature_guard.py`, `src/config.py` e `ifvest-frontend/src/core/features/` | set/2026, revisto em out/2026 |

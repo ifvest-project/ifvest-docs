@@ -10,7 +10,7 @@ Este guia documenta as tarefas de **criação e gestão de conteúdo** do IFVest
     - **Administração** — a moderação das denúncias, a auditoria das questões, a importação de provas, as permissões e os módulos ficam no [Guia do Administrador](../administrador/index.md).
 
 !!! info "Versão documentada"
-    O guia descreve o **IFVest V3**, em produção, conferido no código em novembro de 2026. A página de **Materiais de Revisão** registra um módulo ainda indisponível, com um aviso no início. A de **Flashcards** traz a gestão dos cartões como pendência, a confirmar com a equipe. Ver [Qual versão da plataforma estes guias descrevem](../index.md#qual-versao-da-plataforma-estes-guias-descrevem).
+    O guia descreve o **IFVest V3**, em produção, conferido no código em novembro de 2026. A página de **Materiais de Revisão** registra um módulo que já tem telas no código, mas segue desligado, e ainda não tem tarefas. A de **Flashcards** traz a gestão dos cartões como pendência, a confirmar com a equipe. Ver [Qual versão da plataforma estes guias descrevem](../index.md#qual-versao-da-plataforma-estes-guias-descrevem).
 
 ---
 
@@ -45,7 +45,7 @@ Toda conta nova começa sem permissões: peça a um administrador as que o seu t
 | **Moderação e importação** | Painel Administrativo (aba **Admin**) | Tratar as denúncias de erro e importar provas em lote — ver [Guia do Administrador](../administrador/index.md) | ✅ Disponível, só para administradores |
 | **Auditoria das questões** | Página Auditoria de Questões (aba **Auditoria**) | Aprovar as questões novas, que só então aparecem no quiz e nos simulados — ver [Auditoria de Questões](../administrador/auditoria-de-questoes.md) | ✅ Disponível, com `audit_question` |
 | **Flashcards** | Flashcards → **Criar ou editar flashcards** | Criar, editar e remover os cartões de estudo | ⬜ A confirmar com a equipe |
-| **Materiais de revisão** | — | Escrever os materiais de cada tópico | 🔵 Previsto |
+| **Materiais de revisão** | `/admin/revisao`, fora do menu | Escrever os materiais de cada tópico | 🔵 Implementado, ainda desligado |
 
 A **Área do Professor** (`/area_professor`) aparece como a aba **Professor** do cabeçalho para quem tem qualquer uma das permissões de conteúdo ou de redação. Ela reúne três abas: **Banco de Questões**, **Propostas de Redação** e **Fila de Correção**. As três aparecem para todos que entram na área. Sem a permissão de propostas ou a de correção, a aba correspondente mostra o aviso **Acesso Bloqueado**, com o nome da permissão que falta.
 
@@ -75,13 +75,13 @@ As páginas estão na ordem sugerida de leitura: primeiro o banco de questões, 
 | [Simulados](simulados.md) | Criar simulados institucionais e gerenciar os de outras pessoas | ✅ Disponível |
 | [Redação](redacao.md) | Criar e gerenciar propostas, corrigir redações e consultar as correções feitas | ✅ Disponível |
 | [Flashcards](flashcards.md) | Gerenciar os cartões de estudo | ⬜ A confirmar com a equipe |
-| [Materiais de Revisão](materiais-de-revisao.md) | Registro do módulo planejado | 🔵 Módulo previsto |
+| [Materiais de Revisão](materiais-de-revisao.md) | Registro do módulo planejado | 🔵 Implementado, ainda desligado |
 
 ---
 
 ## Conformidade com as normas
 
-Este guia integra, junto com o [Guia do Aluno](../aluno/index.md), o [Guia do Administrador](../administrador/index.md) e a [seção Conta](../conta/acesso.md), o item **"Documentação de Usuário"** previsto no mapeamento da **ISO/IEC/IEEE 15289:2019** adotado pelo projeto (ver [Planejamento da Documentação](../../planejamento.md)), com estrutura e conteúdo conforme a **ISO/IEC/IEEE 26514:2022**. Ambas as normas permitem **adaptação ao contexto do projeto** (*tailoring*), desde que a seleção de elementos aplicados e adiados seja registrada. Este é o registro:
+Este guia integra, junto com o [Guia do Aluno](../aluno/index.md), o [Guia do Administrador](../administrador/index.md) e a [seção Conta](../conta/acesso.md), o item **"Documentação de Usuário"** previsto no mapeamento da **ISO/IEC/IEEE 15289:2019** adotado pelo projeto (ver [Planejamento da Documentação — Itens da norma adotados](../../planejamento.md#itens-da-norma-adotados)), com estrutura e conteúdo conforme a **ISO/IEC/IEEE 26514:2022**. Ambas as normas permitem **adaptação ao contexto do projeto** (*tailoring*), desde que a seleção de elementos aplicados e adiados seja registrada. Este é o registro:
 
 | Elemento da 26514 | Onde está | Situação |
 |---|---|---|

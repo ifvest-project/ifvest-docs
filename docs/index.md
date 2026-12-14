@@ -32,7 +32,7 @@ A documentação está dividida pelas perguntas que ela responde sobre o sistema
 | **[Descrição das Funcionalidades](funcionalidades.md)** | O que o sistema faz hoje |
 | **[Guias de Uso](guias/index.md)** | Como usar a plataforma, tarefa por tarefa |
 | **[Registro de Versões](versoes.md)** | O que mudou até agora |
-| **[Subprojetos Ativos](subprojetos/index.md)** | O que está sendo construído: [Frontend](subprojetos/frontend.md), [Qualidade e Testes](subprojetos/qualidade-e-testes.md), [IA e Recomendação](subprojetos/ia-e-recomendacao.md) e [Infraestrutura e Segurança](subprojetos/infra-e-seguranca.md) |
+| **[Subprojetos](subprojetos/index.md)** | O que está sendo construído: [Frontend](subprojetos/frontend.md), [Qualidade e Testes](subprojetos/qualidade-e-testes.md), [IA e Recomendação](subprojetos/ia-e-recomendacao.md) e [Infraestrutura e Segurança](subprojetos/infra-e-seguranca.md) |
 
 A ordem em que esses itens foram produzidos, as normas adotadas e os critérios aplicados estão no [planejamento da documentação](planejamento.md).
 

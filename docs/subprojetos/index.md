@@ -1,6 +1,6 @@
-# Subprojetos Ativos do IFVest
+# Subprojetos do IFVest
 
-Esta seção detalha os subprojetos ativos vinculados ao IFVest.
+Esta seção detalha os subprojetos vinculados ao IFVest no ciclo de 2026 do projeto de extensão, confirmados como atuais em outubro de 2026.
 
 A maior parte deles atua sobre a própria plataforma e está organizada em **quatro eixos de desenvolvimento**, que refletem as principais frentes de trabalho e as equipes envolvidas. Há ainda subprojetos que, em vez de evoluir a plataforma, **geraram produtos de software próprios** — estes possuem página individual, por exigirem descrição de sistema e arquitetura próprias.
 
@@ -80,7 +80,7 @@ Este eixo garante a robustez, a segurança e a conformidade legal da infraestrut
 
 *   **Adequação do Cadastro da IFVest à LGPD:** Liderado por Wilker.
     *   **Objetivo:** Garantir a conformidade do sistema de cadastro do IFVest com a Lei Geral de Proteção de Dados (LGPD).
-    *   **Destaques:** Reestruturação do banco de dados com Firebase (Authentication, Cloud Firestore com Security Rules e Cloud Storage), formalização de bases legais para tratamento de dados.
+    *   **Destaques:** Reestruturação do banco de dados do cadastro com Firebase e formalização de bases legais para tratamento de dados. No IFVest V3, o Firebase é usado só na autenticação (ver [Eixo 4](infra-e-seguranca.md#adequacao-do-cadastro-da-ifvest-a-lgpd)).
 
 *   **Criação de Tags para Integração com API do ENEM e Estruturação do Banco de Dados das Questões:** Liderado por Victor.
     *   **Objetivo:** Criar tags para a integração com a API do ENEM e estruturar o banco de dados das questões, para suportar a categorização e a busca.

@@ -17,6 +17,9 @@ Este eixo foca na experiência do usuário, no design da interface e na moderniz
     *   Implementação de um novo fluxo para o módulo de Revisão de Conteúdo, dividindo os materiais por áreas (Matemática, Ciências Humanas, etc.) e exibindo métricas de desempenho para o estudante.
     *   Adição de funcionalidades como recuperação de senha em três etapas e reestruturação da página de perfil do usuário com opções de alteração de foto e exclusão de conta.
 
+!!! note "Design e plataforma em produção"
+    Os destaques acima descrevem o design proposto pelo subprojeto. Parte dele não entrou no IFVest V3: o login é só pela conta Google, sem senha, e a Revisão de Conteúdo organiza os materiais por tópico, não por área. Cada página dos [Guias de Uso](../guias/index.md) registra o que o design previa e não foi implementado.
+
 ### Continuidade e Aprimoramento do Módulo Quiz
 
 *   **Líder:** Helena
@@ -31,6 +34,8 @@ Este eixo foca na experiência do usuário, no design da interface e na moderniz
 ---
 
 ## Próximos Passos
+
+⬜ *A confirmar com o Eixo 1 se estes próximos passos continuam atuais depois da entrega do IFVest V3.*
 
 *   Continuar o design do fluxo da plataforma de estudos, visando a identidade visual e acessibilidade.
 *   Formar interações e componentizar os elementos faltantes.

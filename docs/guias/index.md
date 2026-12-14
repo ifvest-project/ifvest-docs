@@ -24,7 +24,7 @@ Os termos usados na plataforma estão no [Glossário](glossario.md).
 !!! info "IFVest V3, em produção"
     Os guias descrevem a plataforma em produção, o **IFVest V3**, conferida no código em novembro de 2026 (commit `e4d7eef`, de 18/11/2026).
 
-    Eles foram escritos antes da entrega do V3, a partir dos relatórios do subprojeto de frontend, e revisados depois dela. Por isso, cada página registra também o que o design previa e não foi implementado. O módulo **Flashcards** entrou na plataforma em novembro de 2026 e está documentado a partir do código. A **Revisão de Conteúdo** já tem telas no código, mas segue desligada: as páginas dela continuam nos guias, com um aviso no início, como registro do que foi planejado.
+    Eles foram escritos antes da entrega do V3, a partir dos relatórios do subprojeto de frontend, e revisados depois dela. Por isso, cada página registra também o que o design previa e não foi implementado. O módulo **Flashcards** entrou na plataforma em novembro de 2026 e está documentado a partir do código. A **Revisão de Conteúdo** já tem telas no código, mas segue desligada: as páginas dela registram o que o código já tem e o que a equipe definiu, e ganharão tarefas quando o módulo for ligado.
 
 ---
 
@@ -89,6 +89,6 @@ A acessibilidade da plataforma é avaliada com base em dois referenciais adotado
 
 ## Onde esta documentação se encaixa
 
-Estes guias constituem o item **"Documentação de Usuário"** previsto no mapeamento da **ISO/IEC/IEEE 15289:2019** adotado pelo projeto, com estrutura e conteúdo conforme a **ISO/IEC/IEEE 26514:2022**. O registro de conformidade de cada guia — quais elementos da norma foram aplicados e quais foram adiados, com justificativa — está na página inicial do [Guia do Aluno](aluno/index.md#conformidade-com-as-normas), do [Guia do Professor](professor/index.md#conformidade-com-as-normas) e do [Guia do Administrador](administrador/index.md#conformidade-com-as-normas).
+Estes guias constituem o item **"Documentação de Usuário"** previsto no mapeamento da **ISO/IEC/IEEE 15289:2019** adotado pelo projeto (ver [Planejamento da Documentação — Itens da norma adotados](../planejamento.md#itens-da-norma-adotados)), com estrutura e conteúdo conforme a **ISO/IEC/IEEE 26514:2022**. O registro de conformidade de cada guia — quais elementos da norma foram aplicados e quais foram adiados, com justificativa — está na página inicial do [Guia do Aluno](aluno/index.md#conformidade-com-as-normas), do [Guia do Professor](professor/index.md#conformidade-com-as-normas) e do [Guia do Administrador](administrador/index.md#conformidade-com-as-normas).
 
 Para o plano geral da documentação e as demais fases, ver [Planejamento da Documentação](../planejamento.md).

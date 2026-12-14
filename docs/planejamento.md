@@ -4,12 +4,10 @@ Este documento apresenta o mapeamento de toda a documentação a ser produzida p
 
 A ordem não é arbitrária — ela segue o princípio de que **você não consegue documentar algo que ainda não entendeu**. Para escrever como um usuário usa o sistema, você precisa antes saber o que o sistema faz. Para saber o que ele faz, você precisa antes entender como está construído. E assim por diante.
 
-!!! danger "O IFVest está sendo substituído por uma nova plataforma"
-    A partir de setembro de 2026, o IFVest passa a ser **uma plataforma nova**, desenvolvida do zero e referida internamente como **IFVest V3**. Ela substitui a versão anterior no mesmo endereço, com stack, modelo de dados e organização de perfis diferentes.
+!!! info "A documentação descreve o IFVest V3"
+    Desde 18/09/2026, a plataforma em produção é o **IFVest V3**, desenvolvido do zero e publicado no lugar da versão anterior, no mesmo endereço, com stack, modelo de dados e organização de perfis diferentes. Esta documentação descreve o V3.
 
-    Esta documentação passa a descrever **a plataforma nova**. O conteúdo produzido para a versão anterior permanece preservado no histórico do repositório, identificado pela etiqueta `legado-v2`, e sua trajetória fica registrada no [Registro de Versões](versoes.md).
-
-    O que muda e o que permanece está detalhado em [O que a mudança de plataforma afeta](#o-que-a-mudanca-de-plataforma-afeta).
+    O conteúdo produzido para a versão anterior está preservado no histórico do repositório, com a etiqueta `legado-v2`, e a trajetória da plataforma está no [Registro de Versões](versoes.md). O que a troca de plataforma mudou na documentação está em [O que a mudança de plataforma afeta](#o-que-a-mudanca-de-plataforma-afeta).
 
 ---
 
@@ -31,7 +29,7 @@ Duas características do domínio orientam toda a documentação:
 - **Hierarquia de conteúdo** — todo material e questão obedece à estrutura **Disciplina → Assunto → Tópico**.
 - **Permissões granulares (RBAC)** — o sistema não se apoia apenas nos cargos de aluno e professor: há uma camada de permissões específicas, atribuídas por administradores, que controlam ações individuais.
 
-O escopo da primeira versão (MVP) contempla os módulos de **Redação**, **Quiz** e **Simulados**. **Revisão** e **Flashcards** estão previstos para versões seguintes.
+Estão em produção os módulos **IFQuiz**, **Simulados**, **Redação** e **Flashcards**, o **Banco de Questões**, a **Auditoria de Questões**, a **Área do Professor** e o **Painel Administrativo**. A **Revisão de Conteúdo** tem telas no código, mas está desligada e ainda não tem rotas na API (ver [Descrição do Sistema — Módulos](descricao-do-sistema.md#modulos)).
 
 ---
 
@@ -127,7 +125,7 @@ flowchart TD
 
 | Item | Descrição | Status |
 |------|-----------|--------|
-| Descrição das Funcionalidades | O que cada módulo faz — Redação, Quiz e Simulados na primeira versão; Revisão e Flashcards nas versões seguintes. Produzida a partir do código, antes da nova especificação de requisitos; a situação de cada requisito na plataforma é registrada na própria especificação. | ✅ Concluído |
+| Descrição das Funcionalidades | O que cada módulo faz, com a Revisão de Conteúdo registrada como módulo previsto. Produzida a partir do código, antes da nova especificação de requisitos; a situação de cada requisito na plataforma é registrada na própria especificação. | ✅ Concluído |
 | Referência à API (OpenAPI) | Especificação OpenAPI gerada a partir do código-fonte, publicada de forma estática e interativa. | ✅ Concluído |
 | Registro de Versões | Histórico das mudanças relevantes na plataforma, incluindo a transição da versão anterior para o IFVest V3. | ✅ Concluído |
 
@@ -143,12 +141,12 @@ flowchart TD
 !!! note "Os guias foram revisados com a interface entregue"
     Os guias foram escritos antes da entrega do IFVest V3, com o material de design da frente de interface como base da **camada de interface** de cada tarefa (ver [Separação entre o estado atual e o estado previsto](#separacao-entre-o-estado-atual-e-o-estado-previsto)). Em outubro de 2026, foram revisados com base no código da interface entregue: telas, botões e mensagens passaram a ser os da plataforma em produção, e o que o design previa e não foi implementado ficou registrado em cada página. Em novembro de 2026, ganharam as páginas de Redação e o Guia do Administrador, escritos já a partir do código, e as páginas de Flashcards foram reescritas a partir do código do módulo. No mesmo mês, os guias ganharam as capturas de tela, tiradas na plataforma em produção e no ambiente local da equipe, cada uma com texto alternativo.
 
-    As páginas da Revisão de Conteúdo, módulo ainda desligado, continuam nos guias, com um aviso no início, como registro do que foi planejado.
+    As páginas da Revisão de Conteúdo, módulo ainda desligado, ficam nos guias sem tarefas, com o que o código já tem e links para o que a equipe definiu. Serão escritas a partir do código quando o módulo for ligado.
 
 | Item | Descrição | Status |
 |------|-----------|--------|
-| Conta e Perfil | Tarefas comuns a todos: entrar com a conta Google, sair, consultar o perfil e alterar o apelido. Seção única, referenciada pelos demais guias. | ✅ Concluído |
-| Guias por módulo | Passo a passo das ações de cada módulo, organizadas por objetivo do usuário e com indicação da permissão exigida, quando houver. IFQuiz, Simulados, Redação, Flashcards, Banco de Questões e Painel Administrativo documentados para o IFVest V3, com capturas de tela; falta a validação com usuários, adiada para 2027, para ser feita junto com a validação da plataforma com os estudantes. | 🟡 Em andamento |
+| Conta e Perfil | Tarefas comuns a todos: entrar com a conta Google, completar o cadastro e aceitar os termos, sair, ligar o alto contraste, consultar o perfil, alterar o apelido, acompanhar a atividade, sair do ranking, exportar os dados e excluir a conta. Seção única, referenciada pelos demais guias. | ✅ Concluído |
+| Guias por módulo | Passo a passo das ações de cada módulo, organizadas por objetivo do usuário e com indicação da permissão exigida, quando houver. IFQuiz, Simulados, Redação, Flashcards, Banco de Questões, Auditoria de Questões e Painel Administrativo documentados para o IFVest V3, com capturas de tela; falta a validação com usuários, adiada para 2027, para ser feita junto com a validação da plataforma com os estudantes. | 🟡 Em andamento |
 | Glossário | Termos da plataforma e explicação de como os conteúdos e as permissões estão organizados. | ✅ Concluído |
 
 !!! note "A estrutura dos guias acompanha o modelo de permissões"
@@ -194,7 +192,7 @@ A ordem das fases responde *o que* documentar primeiro. Esta seção registra *c
 |---|---|
 | Código-fonte dos repositórios | Comportamento implementado: rotas, modelos de dados, validações e regras de acesso |
 | Documento de onboarding e decisões de projeto | Escopo, stack, regras de negócio e definições acordadas pela equipe |
-| Material da frente de design | Interface prevista de cada módulo |
+| Material da frente de design | Interface prevista antes da entrega do V3 e registro do que o design previa e não foi implementado |
 | Especificação OpenAPI | Contrato da API entre backend e frontend |
 | Registros de reunião | Decisões que alteram escopo, atribuições ou funcionamento |
 
@@ -205,9 +203,9 @@ Quando uma informação não pode ser confirmada, ela **não é inferida**: regi
 O sistema é documentado enquanto está sendo construído. Por isso, cada informação é classificada em uma de duas camadas:
 
 - **Camada estável** — objetivo, pré-requisitos e sequência de passos de cada tarefa. Descreve o que o usuário faz, não a tela em que faz, e por isso sobrevive a mudanças de interface.
-- **Camada de interface** — telas, botões e caminhos de navegação. É a parte volátil, e por isso aparece sempre identificada como prevista, com a fonte citada e a ressalva de que o design pode mudar.
+- **Camada de interface** — telas, botões e caminhos de navegação. É a parte volátil. Antes da entrega do V3, aparecia identificada como prevista, com a fonte citada e a ressalva de que o design podia mudar. Desde outubro de 2026, descreve a interface entregue, conferida no código, no commit citado nas Fontes de cada página.
 
-Essa separação é o que permite produzir documentação útil antes da entrega das funcionalidades, sem produzir material descartável.
+Essa separação é o que permitiu produzir documentação útil antes da entrega das funcionalidades, sem produzir material descartável, e atualizar os guias com rapidez quando a interface foi entregue.
 
 ### Registro de divergências
 
@@ -227,8 +225,28 @@ Esta estrutura foi definida com base na **ISO/IEC/IEEE 15289:2019** — norma in
 
 - **ISO/IEC/IEEE 12207:2017** — *Software life cycle processes*. Estabelece a documentação como parte integrante do ciclo de vida do software, e não como produto separado. É a norma cujos processos a 15289 mapeia.
 - **ISO/IEC/IEEE 26514:2022** — *Design and development of information for users*. Orienta a estrutura e o conteúdo da documentação de usuário produzida na Fase 4.
+- **ISO/IEC/IEEE 26513:2017** — *Requirements for testers and reviewers of information for users*. Orienta a validação dos guias com usuários, adiada para 2027.
 
-As três normas permitem **adaptação ao contexto do projeto**, desde que a seleção dos itens produzidos e omitidos seja registrada. Os itens produzidos são os das quatro fases descritas acima; os não adotados estão a seguir.
+Para a acessibilidade, a documentação toma como referência a **WCAG 2.2** e a **ABNT NBR 17225:2025**, no nível AA, sem declaração de conformidade (ver [Guias de Uso — Normas de referência](guias/index.md#normas-de-referencia)).
+
+A 15289, a 12207 e a 26514 permitem **adaptação ao contexto do projeto**, desde que a seleção dos itens produzidos e omitidos seja registrada. Os itens adotados e as páginas em que estão vêm a seguir, e depois os não adotados.
+
+### Itens da norma adotados
+
+Cada item de informação da ISO/IEC/IEEE 15289 adotado corresponde a uma ou mais páginas desta documentação:
+
+| Item de informação (seção da norma) | Páginas | Status |
+|---|---|---|
+| *Concept of operations* (10.8) | [Descrição do Sistema](descricao-do-sistema.md) e [Descrição das Funcionalidades](funcionalidades.md) | ✅ Concluído |
+| *System architecture description* (10.58) | [Arquitetura do Sistema](arquitetura.md) e [Diagramas C4](c4/contexto.md) | ✅ Concluído |
+| *Database design description* (10.14) | [Modelo de Dados](modelo-de-dados.md) | ✅ Concluído |
+| *Interface description* (10.28) | [Referência da API](api.md) | ✅ Concluído |
+| *System requirements specification* (10.60) | [Requisitos Funcionais](requisitos/funcionais.md) e [Requisitos Não Funcionais](requisitos/nao-funcionais.md) | ✅ Concluído |
+| *Configuration status report* (10.11), em parte: o histórico de versões | [Registro de Versões](versoes.md) | ✅ Concluído |
+| *User documentation* (10.67), com a ISO/IEC/IEEE 26514 | [Guias de Uso](guias/index.md) e [Glossário](guias/glossario.md) | 🟡 Em andamento |
+| Sem item correspondente na norma | [Subprojetos](subprojetos/index.md) | ✅ Concluído |
+
+O *Concept of operations* também prevê a análise de impactos e de custo e viabilidade, que esta documentação não cobre.
 
 ### Itens da norma não adotados
 
@@ -240,7 +258,7 @@ A ISO/IEC/IEEE 15289 relaciona dezenas de itens de informação, ligados a todos
 | Gestão do projeto | *Project management plan*, *development plan*, *progress report*, *risk management plan* | Ficam com a coordenação do projeto e com cada subprojeto |
 | Verificação e validação | *Verification plan*, *validation plan*, *test procedure*, *test report* | São do Eixo 2 — Qualidade, Testes e Acessibilidade. A Arquitetura resume os testes e a integração contínua |
 | Configuração e mudanças | *Configuration management plan*, *change request*, *problem report* | São feitas no repositório do código, no GitHub, e os relatos de problemas vão direto às equipes |
-| Implantação e operação | *Installation report*, *maintenance procedure*, *transition plan*, *service level agreement* | Ficam no repositório do código, para quem mantém o servidor. A Arquitetura resume a implantação e a operação, e a transição para o IFVest V3 está no Registro de Versões |
+| Implantação e operação | *Installation report*, *maintenance procedure*, *transition plan*, *service level agreement* | Ficam no repositório do código, para quem mantém o servidor. A Arquitetura resume a implantação, e a transição para o IFVest V3 está no Registro de Versões |
 | Qualidade e processos | *Quality management plan*, *life-cycle policy*, *process description*, *improvement plan* | São voltados a organizações com sistemas de gestão formais |
 | Segurança da informação | *Information security plan* | É do Eixo 4 — Infraestrutura, APIs e Segurança. Por ser pública, esta documentação não publica detalhes de segurança |
 | Treinamento | *Training plan*, *training documentation* | Não há treinamento formal: os Guias de Uso cumprem esse papel |

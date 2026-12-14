@@ -66,7 +66,7 @@ As páginas seguem a ordem das abas do painel. A Auditoria de Questões, que tem
 
 ## Conformidade com as normas
 
-Este guia integra, junto com o [Guia do Aluno](../aluno/index.md), o [Guia do Professor](../professor/index.md) e a [seção Conta](../conta/acesso.md), o item **"Documentação de Usuário"** previsto no mapeamento da **ISO/IEC/IEEE 15289:2019** adotado pelo projeto (ver [Planejamento da Documentação](../../planejamento.md)), com estrutura e conteúdo conforme a **ISO/IEC/IEEE 26514:2022**. Este é o registro dos elementos aplicados e adiados:
+Este guia integra, junto com o [Guia do Aluno](../aluno/index.md), o [Guia do Professor](../professor/index.md) e a [seção Conta](../conta/acesso.md), o item **"Documentação de Usuário"** previsto no mapeamento da **ISO/IEC/IEEE 15289:2019** adotado pelo projeto (ver [Planejamento da Documentação — Itens da norma adotados](../../planejamento.md#itens-da-norma-adotados)), com estrutura e conteúdo conforme a **ISO/IEC/IEEE 26514:2022**. Este é o registro dos elementos aplicados e adiados:
 
 | Elemento da 26514 | Onde está | Situação |
 |---|---|---|

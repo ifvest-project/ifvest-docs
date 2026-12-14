@@ -3,7 +3,7 @@
 Este guia ensina, tarefa por tarefa, como usar o IFVest para estudar: praticar no IFQuiz e nos Simulados, treinar redação, acompanhar o seu desempenho e cuidar da sua conta.
 
 !!! info "Versão documentada"
-    O guia descreve o **IFVest V3**, em produção, conferido no código em novembro de 2026. A página de **Revisão de Conteúdo** registra um módulo que já tem telas no código, mas segue desligado na plataforma, com um aviso no início. Ver [Qual versão da plataforma estes guias descrevem](../index.md#qual-versao-da-plataforma-estes-guias-descrevem).
+    O guia descreve o **IFVest V3**, em produção, conferido no código em novembro de 2026. A página de **Revisão de Conteúdo** registra um módulo que já tem telas no código, mas segue desligado na plataforma, e ainda não tem tarefas. Ver [Qual versão da plataforma estes guias descrevem](../index.md#qual-versao-da-plataforma-estes-guias-descrevem).
 
 ---
 
@@ -60,7 +60,7 @@ Antes de começar, as tarefas de conta são comuns a todos: [Acesso e Conta](../
 
 ## Conformidade com as normas
 
-Este guia é o item **"Documentação de Usuário"** previsto no mapeamento da **ISO/IEC/IEEE 15289:2019** adotado pelo projeto (ver [Planejamento da Documentação](../../planejamento.md)): a 15289 exige que o item exista e define seu papel — *explicar como usar, não o que existe*; a estrutura e o conteúdo seguem a **ISO/IEC/IEEE 26514:2022** — *Design and development of information for users* (edição vigente, que substituiu a ISO/IEC 26514:2008 e renomeou o escopo de "documentação de usuário" para "informação para usuários").
+Este guia é o item **"Documentação de Usuário"** previsto no mapeamento da **ISO/IEC/IEEE 15289:2019** adotado pelo projeto (ver [Planejamento da Documentação — Itens da norma adotados](../../planejamento.md#itens-da-norma-adotados)): a 15289 exige que o item exista e define seu papel — *explicar como usar, não o que existe*; a estrutura e o conteúdo seguem a **ISO/IEC/IEEE 26514:2022** — *Design and development of information for users* (edição vigente, que substituiu a ISO/IEC 26514:2008 e renomeou o escopo de "documentação de usuário" para "informação para usuários").
 
 Ambas as normas permitem **adaptação ao contexto do projeto** (*tailoring*), desde que a seleção de elementos aplicados e adiados seja registrada. Este é o registro:
 

@@ -14,7 +14,11 @@ Este eixo garante a robustez, a segurança e a conformidade legal da infraestrut
     *   Configuração do Cloud Firestore com Security Rules para isolamento de dados por usuário.
     *   Configuração do Cloud Storage para armazenamento seguro de fotos de perfil.
     *   Formalização das bases legais para cada dado coletado, conforme exigido pelo art. 7.º da LGPD.
-    *   Adoção de uma arquitetura integralmente aderente aos princípios de Segurança, Necessidade e Finalidade da LGPD.
+
+!!! note "Divergência: o cadastro do IFVest V3"
+    Os destaques acima descrevem o trabalho do subprojeto. No IFVest V3, em produção, o Firebase é usado só na autenticação, pela conta Google, e os dados ficam no PostgreSQL; não há senhas nem Cloud Firestore (ver [Arquitetura do Sistema](../arquitetura.md)). Esta documentação adota o estado verificado no código. O que o V3 oferece em relação à LGPD — aceite dos termos, Política de Privacidade, exportação e exclusão dos dados — está em [Descrição das Funcionalidades](../funcionalidades.md).
+
+    ⬜ *A confirmar com o Eixo 4: quais destes destaques valem para o V3 e quais ficaram no trabalho do subprojeto.*
 
 ### Criação de Tags para Integração com API do ENEM e Estruturação do Banco de Dados das Questões
 

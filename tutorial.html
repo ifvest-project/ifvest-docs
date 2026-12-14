@@ -150,10 +150,10 @@
       <span class="once">uma vez por máquina</span>
     </div>
     <div class="step-body">
-      <p class="step-desc">Este comando instala o tema, as extensões de formatação e o suporte aos diagramas C4 — tudo de uma vez.</p>
+      <p class="step-desc">Este comando instala o tema, as extensões de formatação, o suporte aos diagramas C4 e a página interativa da API — tudo de uma vez.</p>
       <div class="code-block">
-        <code>py -m pip install --user mkdocs-material pymdown-extensions plantuml-markdown</code>
-        <button class="copy-btn" onclick="copyCode(this, 'py -m pip install --user mkdocs-material pymdown-extensions plantuml-markdown')">Copiar</button>
+        <code>py -m pip install --user mkdocs-material pymdown-extensions plantuml-markdown mkdocs-swagger-ui-tag</code>
+        <button class="copy-btn" onclick="copyCode(this, 'py -m pip install --user mkdocs-material pymdown-extensions plantuml-markdown mkdocs-swagger-ui-tag')">Copiar</button>
       </div>
       <div class="result-box">
         <div class="result-label">Deu certo se aparecer, no final</div>
@@ -271,6 +271,11 @@
   <div class="err">
     <div class="err-msg">Failed to load extension 'plantuml_markdown'</div>
     <div class="err-body">Falta o pacote dos diagramas. Instale com <span class="inline-code">py -m pip install --user plantuml-markdown</span>.</div>
+  </div>
+
+  <div class="err">
+    <div class="err-msg">The "swagger-ui-tag" plugin is not installed</div>
+    <div class="err-body">Falta o pacote da página interativa da API. Instale com <span class="inline-code">py -m pip install --user mkdocs-swagger-ui-tag</span>.</div>
   </div>
 
   <div class="err">

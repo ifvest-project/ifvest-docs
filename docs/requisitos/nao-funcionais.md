@@ -41,9 +41,9 @@ Relacionados ao subprojeto de [Adequação do Cadastro à LGPD](../subprojetos/i
 
 | ID | Requisito | Situação no V3 | Observação |
 |---|---|---|---|
-| RNFG04 | **Proteção de dados (LGPD).** O sistema deve isolar os dados dos usuários, garantindo que cada um acesse apenas as próprias informações. | ❔ A verificar | No V3, os dados ficam no PostgreSQL, e o acesso a eles é controlado pela API. As *Security Rules* do Firebase, previstas na especificação anterior, não se aplicam, porque o Firebase é usado só na autenticação. A plataforma ainda não publica uma política de privacidade. |
-| RNFG05 | **Senhas.** Nenhuma senha deve ser armazenada em texto plano. | ✅ Atendido | A plataforma não recebe nem armazena senhas: a entrada é feita pela conta Google, autenticada pelo Firebase Authentication. |
-| RNFG06 | **Controle de acesso.** O sistema deve aplicar regras formais de controle de acesso, verificadas no servidor, para diferenciar o que cada usuário pode fazer. | ✅ Atendido | Por permissões individuais, sem perfis fixos ([RFG04](funcionais.md#rfg04)): cada operação protegida da API exige a permissão correspondente, definida num catálogo único. A especificação anterior previa perfis fixos de aluno, professor e administrador. |
+| RNFG04 | **Proteção de dados (LGPD).** O sistema deve isolar os dados dos usuários, garantindo que cada um acesse apenas as próprias informações. | ❔ A verificar | — |
+| RNFG05 | **Senhas.** Nenhuma senha deve ser armazenada em texto plano. | ❔ A verificar | — |
+| RNFG06 | **Controle de acesso.** O sistema deve aplicar regras formais de controle de acesso, verificadas no servidor, para diferenciar o que cada usuário pode fazer. | ❔ A verificar | — |
 
 ### Usabilidade e acessibilidade
 

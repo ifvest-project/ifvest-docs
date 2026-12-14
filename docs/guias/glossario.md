@@ -17,7 +17,7 @@ Não há uma lista fixa: a organização cresce junto com o banco de questões. 
 !!! note "A organização mudou em relação à versão anterior"
     Na versão anterior da plataforma, os níveis eram **Área → Tópico → Assunto**: o tópico ficava no meio, e o assunto era o nível mais específico. No V3, a ordem se inverteu — o **assunto** fica no meio, e o **tópico** é o nível mais específico.
 
-    A página de [Revisão de Conteúdo](aluno/revisao.md), que registra um módulo ainda desligado, usa o vocabulário anterior e o dos relatórios do redesign (ver [Termos dos módulos previstos e da versão anterior](#termos-dos-modulos-previstos-e-da-versao-anterior)).
+    A versão anterior e os relatórios do redesign usam outros termos (ver [Termos dos módulos previstos e da versão anterior](#termos-dos-modulos-previstos-e-da-versao-anterior)).
 
 ---
 
@@ -133,7 +133,7 @@ Não há uma lista fixa: a organização cresce junto com o banco de questões. 
 
 ## Termos dos módulos previstos e da versão anterior
 
-Estes termos aparecem nas páginas de [Revisão de Conteúdo](aluno/revisao.md) e [Materiais de Revisão](professor/materiais-de-revisao.md), que registram um módulo ainda indisponível, e nos relatórios do redesign.
+Estes termos vêm da versão anterior da plataforma e dos relatórios do redesign, e alguns aparecem nas telas da Revisão de Conteúdo, módulo ainda desligado ([Guia do Aluno](aluno/revisao.md) e [Guia do Professor](professor/materiais-de-revisao.md)).
 
 - **Área** — a maior divisão dos conteúdos na versão anterior da plataforma, equivalente à disciplina do V3.
 

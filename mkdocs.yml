@@ -132,7 +132,7 @@ nav:
   - Funcionalidades:
     - Descrição das Funcionalidades: funcionalidades.md
     - Registro de Versões: versoes.md
-  - Subprojetos Ativos:
+  - Subprojetos:
     - Visão Geral: subprojetos/index.md
     - "Eixo 1: Interface e Modernização (Frontend)": subprojetos/frontend.md
     - "Eixo 2: Qualidade, Testes e Acessibilidade": subprojetos/qualidade-e-testes.md
